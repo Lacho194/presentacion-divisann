@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HíbridoDistriFactu — DIVISANN</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',sans-serif;background:#0d0d1c;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:#1a1a35}
+  ::-webkit-scrollbar-thumb{background:#4f46e5;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState} = React;
+const G="linear-gradient(135deg,#7c3aed,#4f46e5)";
+const G2="linear-gradient(135deg,#4f46e5,#7c3aed)";
+
+function Tag({text}){return <span style={{display:"inline-block",background:"#1e1e40",border:"1px solid #4f46e5",borderRadius:8,padding:"4px 14px",color:"#818cf8",fontSize:11,fontWeight:700,letterSpacing:1.2,textTransform:"uppercase",marginBottom:14}}>{text}</span>}
+function Card({children,accent="#4f46e5",style={}}){return <div style={{background:"#1a1a35",borderRadius:14,padding:"16px 20px",borderLeft:`3px solid ${accent}`,...style}}>{children}</div>}
+function Btn({onClick,disabled,label}){return <button onClick={onClick} disabled={disabled} style={{background:disabled?"#1a1a30":"#7c3aed",color:"#fff",border:"none",borderRadius:10,padding:"9px 26px",cursor:disabled?"default":"pointer",fontWeight:700,fontSize:14,opacity:disabled?0.35:1}}>{label}</button>}
+
+function Cover(){return(
+  <div style={{background:G,minHeight:520,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"48px 40px",textAlign:"center"}}>
+    <div style={{background:"#ffffff1a",borderRadius:30,padding:"6px 20px",color:"#ddd6fe",fontSize:12,fontWeight:700,letterSpacing:2,textTransform:"uppercase",marginBottom:10}}>Propuesta presentada a</div>
+    <div style={{background:"#ffffff25",borderRadius:12,padding:"8px 28px",color:"#fff",fontSize:20,fontWeight:900,letterSpacing:1,marginBottom:28}}>📦 DIVISANN</div>
+    <h1 style={{color:"#fff",fontSize:46,fontWeight:900,margin:"0 0 10px",letterSpacing:-1}}>HíbridoDistriFactu</h1>
+    <p style={{color:"#c4b5fd",fontSize:18,margin:"0 0 10px",maxWidth:540}}>Una plataforma digital para gestionar pedidos, facturas e inventario de distribuidores colombianos</p>
+    <p style={{color:"#a78bfa",fontSize:14,margin:"0 0 40px"}}>Funciona con internet y sin él</p>
+    <div style={{borderTop:"1px solid #ffffff25",paddingTop:22,color:"#a5b4fc",fontSize:13,lineHeight:2}}>
+      <div>Diego Alejandro Aguilar Méndez · Sergio Adolfo Aguilar Yanes</div>
+      <div>Unidades Tecnológicas de Santander · Nuevas Tecnologías · 2026</div>
+    </div>
+  </div>
+)}
+
+function Section({num,title,sub}){return(
+  <div style={{minHeight:520,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center",padding:48}}>
+    <div style={{fontSize:80,fontWeight:900,backgroundImage:G,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",lineHeight:1,marginBottom:18}}>{num}</div>
+    <h2 style={{color:"#fff",fontSize:34,fontWeight:800,margin:"0 0 12px"}}>{title}</h2>
+    <p style={{color:"#6b7280",fontSize:17}}>{sub}</p>
+  </div>
+)}
+
+function Summary(){
+  const items=[
+    {icon:"🧩",title:"Una sola plataforma para todo el negocio",body:"DIVISANN maneja pedidos, facturas, inventario, entregas y clientes desde un mismo lugar, accesible en el celular o el computador de cada persona del equipo según su función."},
+    {icon:"📲",title:"Funciona como aplicación sin instalar nada",body:"El sistema se abre desde el navegador del celular y se puede instalar como si fuera una app nativa, sin depender de tiendas de aplicaciones ni de versiones de sistema operativo específicas."},
+    {icon:"📶",title:"Trabaja incluso sin conexión a internet",body:"Si un vendedor está en una zona sin señal, puede seguir tomando pedidos normalmente. En cuanto la conexión se recupera, todo se envía solo, sin que el vendedor tenga que hacer nada extra."},
+    {icon:"👥",title:"Cada persona ve lo que necesita",body:"El administrador, el vendedor, el bodeguero, el repartidor y el cliente tienen su propia vista dentro del sistema, con acceso únicamente a las funciones que les corresponden."},
+  ];
+  return(
+    <div style={{padding:"36px 40px"}}>
+      <Tag text="Resumen"/>
+      <h2 style={{color:"#fff",fontSize:24,fontWeight:800,margin:"0 0 24px"}}>¿Qué es HíbridoDistriFactu?</h2>
+      <div style={{display:"flex",flexDirection:"column",gap:14}}>
+        {items.map((it,i)=>(
+          <Card key={i}>
+            <div style={{display:"flex",gap:14,alignItems:"flex-start"}}>
+              <span style={{fontSize:26,minWidth:32}}>{it.icon}</span>
+              <div>
+                <div style={{color:"#a5b4fc",fontWeight:700,fontSize:14,marginBottom:4}}>{it.title}</div>
+                <div style={{color:"#9ca3af",fontSize:13.5,lineHeight:1.7}}>{it.body}</div>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Justification(){
+  const items=[
+    {icon:"📋",title:"Los pedidos y facturas todavía se hacen a mano",body:"Muchos distribuidores como DIVISANN dependen del papel, las llamadas o los mensajes de WhatsApp para registrar ventas. Eso genera errores, pérdidas de información y demoras innecesarias que afectan la relación con los clientes."},
+    {icon:"📡",title:"Las zonas rurales quedan fuera del sistema",body:"Cuando no hay señal, los vendedores pierden ventas o las anotan en un papel esperando poder cargarlas después. Ese proceso manual nunca es confiable y lleva a inconsistencias entre lo vendido y lo registrado."},
+    {icon:"📦",title:"Nadie sabe con exactitud cuánto hay en bodega",body:"Sin un sistema centralizado, el bodeguero no puede saber en tiempo real cuánto producto queda por zona, lo que lleva a prometer entregas que no se pueden cumplir o a pedir mercancía que ya hay de sobra."},
+    {icon:"🚚",title:"Los clientes no saben dónde está su pedido",body:"La única manera de enterarse del estado de una entrega es llamando. Eso genera fricciones, reclamos y una percepción de desorganización que afecta la confianza del cliente en el negocio."},
+    {icon:"📊",title:"Las decisiones del negocio se toman a ciegas",body:"Sin datos consolidados de ventas, gastos y comportamiento de clientes, el administrador de DIVISANN no puede saber qué está funcionando y qué no, lo que impide crecer de forma ordenada."},
+  ];
+  return(
+    <div style={{padding:"36px 40px"}}>
+      <Tag text="Justificación"/>
+      <h2 style={{color:"#fff",fontSize:24,fontWeight:800,margin:"0 0 24px"}}>¿Por qué DIVISANN necesita esto?</h2>
+      <div style={{display:"flex",flexDirection:"column",gap:11}}>
+        {items.map((it,i)=>(
+          <Card key={i} accent="#7c3aed">
+            <div style={{display:"flex",gap:14,alignItems:"flex-start"}}>
+              <span style={{fontSize:20,minWidth:28}}>{it.icon}</span>
+              <div>
+                <div style={{color:"#c4b5fd",fontWeight:700,fontSize:13,marginBottom:3}}>{it.title}</div>
+                <div style={{color:"#9ca3af",fontSize:13,lineHeight:1.6}}>{it.body}</div>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ObjGeneral(){return(
+  <div style={{minHeight:520,display:"flex",flexDirection:"column",justifyContent:"center",padding:"48px 48px"}}>
+    <Tag text="Objetivo General"/>
+    <h2 style={{color:"#fff",fontSize:24,fontWeight:800,margin:"0 0 30px"}}>¿Qué busca lograr este proyecto?</h2>
+    <div style={{background:G2,borderRadius:18,padding:"32px 36px"}}>
+      <p style={{color:"#fff",fontSize:17,lineHeight:2,margin:0,fontWeight:400}}>
+        Construir una plataforma digital que le permita a <strong>DIVISANN</strong> gestionar de manera centralizada sus pedidos, facturas, inventario y entregas, funcionando tanto con internet como sin él, con el fin de <strong>eliminar los procesos manuales</strong>, reducir los errores operativos y darle al equipo las herramientas necesarias para atender mejor a sus clientes en cualquier zona del país.
+      </p>
+    </div>
+  </div>
+)}
+
+function ObjSpecific(){
+  const items=[
+    {n:"01",title:"Digitalizar la facturación",body:"Que cada venta de DIVISANN genere automáticamente una factura en PDF con su número único, el cálculo del impuesto y un código de verificación, sin intervención manual."},
+    {n:"02",title:"Garantizar operación en campo sin señal",body:"Que los vendedores puedan seguir tomando pedidos cuando no tienen conexión y que el sistema los procese automáticamente en cuanto la recuperen."},
+    {n:"03",title:"Controlar el inventario en tiempo real",body:"Que el bodeguero y el administrador sepan en todo momento cuánto producto hay disponible por zona y reciban una alerta antes de que se agote."},
+    {n:"04",title:"Mantener informados a los clientes",body:"Que cada cliente de DIVISANN sepa en qué estado está su pedido sin necesidad de llamar, y reciba confirmaciones automáticas en su correo."},
+    {n:"05",title:"Centralizar la comunicación del equipo",body:"Que clientes, vendedores y repartidores puedan comunicarse directamente dentro de la plataforma, con historial guardado y actualizaciones en tiempo real."},
+    {n:"06",title:"Darle visibilidad financiera al administrador",body:"Que el dueño del negocio pueda ver en cualquier momento cómo van las ventas, los gastos y el comportamiento de sus clientes, con gráficas claras y sin cálculos manuales."},
+    {n:"07",title:"Proteger los datos del negocio",body:"Que toda la información de DIVISANN esté cifrada, accesible únicamente para quien corresponde y completamente separada de la de cualquier otro distribuidor que use la plataforma."},
+  ];
+  return(
+    <div style={{padding:"36px 40px"}}>
+      <Tag text="Objetivos Específicos"/>
+      <h2 style={{color:"#fff",fontSize:24,fontWeight:800,margin:"0 0 20px"}}>Lo que el sistema debe cumplir</h2>
+      <div style={{display:"flex",flexDirection:"column",gap:9}}>
+        {items.map((it,i)=>(
+          <div key={i} style={{display:"flex",gap:12,alignItems:"flex-start",background:"#1a1a35",borderRadius:11,padding:"11px 15px"}}>
+            <span style={{background:G,borderRadius:7,color:"#fff",fontWeight:800,fontSize:11,padding:"3px 8px",minWidth:28,textAlign:"center",marginTop:2,flexShrink:0}}>{it.n}</span>
+            <div>
+              <div style={{color:"#a5b4fc",fontWeight:700,fontSize:13,marginBottom:2}}>{it.title}</div>
+              <div style={{color:"#9ca3af",fontSize:12.5,lineHeight:1.6}}>{it.body}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Scope(){
+  const [tab,setTab]=useState("in");
+  const inScope=[
+    {icon:"🔐",title:"Acceso personalizado por cargo",body:"Cada persona del equipo de DIVISANN entra con su usuario y ve únicamente lo que necesita según su función. Nadie puede acceder a información que no le corresponde."},
+    {icon:"📱",title:"Toma de pedidos desde cualquier celular",body:"El vendedor puede crear un pedido completo desde su teléfono en el campo. El sistema revisa el stock disponible, calcula el total y genera la factura en el momento, sin pasos adicionales."},
+    {icon:"🛍️",title:"Portal propio para los clientes",body:"Los clientes de DIVISANN tienen su propio acceso donde pueden hacer pedidos, consultar su historial de facturas y seguir el estado de sus entregas, a cualquier hora del día."},
+    {icon:"🧾",title:"Facturas en PDF con código de verificación",body:"Cada transacción genera un documento profesional descargable con todos los datos legales, un número consecutivo único y un código QR que permite verificar la autenticidad de la factura."},
+    {icon:"📦",title:"Inventario diferenciado por zona",body:"El stock se lleva por separado entre zonas urbanas y rurales. Cada pedido confirmado lo descuenta automáticamente, y el sistema avisa antes de que un producto se agote en cualquiera de las dos."},
+    {icon:"🔌",title:"Modo sin internet para vendedores en campo",body:"Si no hay señal, la aplicación sigue funcionando. Los pedidos se guardan en el celular y se envían automáticamente cuando la conexión regresa, sin perder nada ni duplicar nada."},
+    {icon:"📍",title:"Seguimiento de entregas en tiempo real",body:"El repartidor actualiza el estado de cada entrega desde su pantalla. El cliente lo ve reflejado en segundos en su portal, con una barra de progreso que muestra cada etapa del proceso."},
+    {icon:"💬",title:"Chat integrado entre clientes y vendedores",body:"Los clientes pueden escribirle al vendedor directamente desde la plataforma, sin intercambiar números personales. Los mensajes llegan en tiempo real y el historial queda guardado."},
+    {icon:"📧",title:"Correos automáticos en cada momento clave",body:"El sistema envía notificaciones por correo cuando se confirma un pedido, cuando sale a domicilio, cuando se entrega y cuando se registra un pago, todo sin intervención humana."},
+    {icon:"📊",title:"Panel de control para el administrador",body:"Una vista con gráficas de ventas, gastos, productos más pedidos y comportamiento de los clientes. El administrador de DIVISANN puede filtrar por fecha o zona y tomar decisiones con datos reales."},
+  ];
+  const outScope=[
+    {icon:"🤖",title:"Predicción de demanda con inteligencia artificial",body:"Para que un modelo de este tipo funcione bien, se necesitan meses de datos históricos acumulados y herramientas de desarrollo especializado. Se considera para una versión futura."},
+    {icon:"🗺️",title:"Optimización automática de rutas de reparto",body:"La integración con servicios de mapas y la lógica de ruteo óptimo requieren un nivel de complejidad técnica que supera el alcance actual del proyecto."},
+    {icon:"📱",title:"Notificaciones por WhatsApp o SMS",body:"Los servicios que permiten hacer esto son de pago y requieren procesos de aprobación que pueden tardar semanas. Por ahora, las notificaciones se envían por correo electrónico."},
+  ];
+  return(
+    <div style={{padding:"36px 40px"}}>
+      <Tag text="Alcance"/>
+      <h2 style={{color:"#fff",fontSize:24,fontWeight:800,margin:"0 0 18px"}}>¿Qué puede hacer DIVISANN con esta plataforma?</h2>
+      <div style={{display:"flex",gap:8,marginBottom:18}}>
+        {[["in","✅ Lo que incluye","#22c55e"],["out","🚫 Fuera de esta versión","#ef4444"]].map(([key,label,col])=>(
+          <button key={key} onClick={()=>setTab(key)} style={{padding:"8px 18px",borderRadius:9,border:"none",cursor:"pointer",fontWeight:700,fontSize:12.5,background:tab===key?col:"#1a1a35",color:tab===key?"#fff":"#6b7280"}}>{label}</button>
+        ))}
+      </div>
+      {tab==="in"&&(
+        <div style={{display:"flex",flexDirection:"column",gap:9,maxHeight:340,overflowY:"auto",paddingRight:4}}>
+          {inScope.map((it,i)=>(
+            <Card key={i} accent="#22c55e">
+              <div style={{display:"flex",gap:12,alignItems:"flex-start"}}>
+                <span style={{fontSize:20,minWidth:26}}>{it.icon}</span>
+                <div>
+                  <div style={{color:"#86efac",fontWeight:700,fontSize:13,marginBottom:3}}>{it.title}</div>
+                  <div style={{color:"#9ca3af",fontSize:12.5,lineHeight:1.6}}>{it.body}</div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+      {tab==="out"&&(
+        <div style={{display:"flex",flexDirection:"column",gap:10}}>
+          {outScope.map((it,i)=>(
+            <Card key={i} accent="#ef4444">
+              <div style={{display:"flex",gap:12,alignItems:"flex-start"}}>
+                <span style={{fontSize:20,minWidth:26}}>{it.icon}</span>
+                <div>
+                  <div style={{color:"#fca5a5",fontWeight:700,fontSize:13,marginBottom:3}}>{it.title}</div>
+                  <div style={{color:"#9ca3af",fontSize:12.5,lineHeight:1.6}}>{it.body}</div>
+                </div>
+              </div>
+            </Card>
+          ))}
+          <div style={{background:"#0f0f20",borderRadius:12,padding:"14px 18px",marginTop:4,borderLeft:"3px solid #f59e0b"}}>
+            <div style={{color:"#fbbf24",fontWeight:700,fontSize:12.5,marginBottom:5}}>💡 Nota importante para DIVISANN</div>
+            <p style={{color:"#9ca3af",fontSize:12.5,margin:0,lineHeight:1.7}}>Estas funcionalidades no se excluyen por limitaciones del diseño del sistema, sino por criterios de tiempo y disponibilidad de infraestructura en esta etapa. Están contempladas para versiones futuras del proyecto.</p>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Closing(){return(
+  <div style={{background:G,minHeight:520,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"48px 40px",textAlign:"center"}}>
+    <div style={{fontSize:52,marginBottom:20}}>🚀</div>
+    <h1 style={{color:"#fff",fontSize:36,fontWeight:900,margin:"0 0 18px",letterSpacing:-0.5}}>HíbridoDistriFactu</h1>
+    <p style={{color:"#ddd6fe",fontSize:19,lineHeight:1.8,maxWidth:520,margin:"0 0 14px"}}>
+      Una herramienta construida para que <strong>DIVISANN</strong> pueda atender a sus clientes con más orden, más rapidez y menos errores.
+    </p>
+    <p style={{color:"#a78bfa",fontSize:15,margin:"0 0 44px"}}>Desde la bodega hasta el cliente final, todo en una sola plataforma.</p>
+    <div style={{borderTop:"1px solid #ffffff25",paddingTop:22,color:"#a5b4fc",fontSize:13,lineHeight:2}}>
+      <div>Diego Alejandro Aguilar Méndez · Sergio Adolfo Aguilar Yanes</div>
+      <div>UTS — Ingeniería de Sistemas · Nuevas Tecnologías · 2026</div>
+    </div>
+  </div>
+)}
+
+const SLIDES=[
+  {type:"cover"},{type:"section",num:"01",title:"Resumen del Proyecto",sub:"¿De qué se trata HíbridoDistriFactu?"},
+  {type:"summary"},{type:"section",num:"02",title:"Justificación",sub:"¿Por qué DIVISANN necesita este sistema?"},
+  {type:"justification"},{type:"section",num:"03",title:"Objetivos",sub:"¿Qué busca lograr el proyecto?"},
+  {type:"obj-general"},{type:"obj-specific"},
+  {type:"section",num:"04",title:"Alcance",sub:"¿Qué podrá hacer DIVISANN con esta plataforma?"},
+  {type:"scope"},{type:"closing"},
+];
+
+function App(){
+  const [cur,setCur]=useState(0);
+  const s=SLIDES[cur];
+  const prev=()=>setCur(c=>Math.max(0,c-1));
+  const next=()=>setCur(c=>Math.min(SLIDES.length-1,c+1));
+  return(
+    <div style={{width:"100%",maxWidth:900,display:"flex",flexDirection:"column",alignItems:"center"}}>
+      <div style={{width:"100%",background:"#13132b",borderRadius:22,boxShadow:"0 12px 60px #00000066",overflow:"hidden"}}>
+        {s.type==="cover"&&<Cover/>}
+        {s.type==="section"&&<Section num={s.num} title={s.title} sub={s.sub}/>}
+        {s.type==="summary"&&<Summary/>}
+        {s.type==="justification"&&<Justification/>}
+        {s.type==="obj-general"&&<ObjGeneral/>}
+        {s.type==="obj-specific"&&<ObjSpecific/>}
+        {s.type==="scope"&&<Scope/>}
+        {s.type==="closing"&&<Closing/>}
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:20,marginTop:18}}>
+        <Btn onClick={prev} disabled={cur===0} label="← Anterior"/>
+        <span style={{color:"#6b7280",fontSize:13}}>{cur+1} / {SLIDES.length}</span>
+        <Btn onClick={next} disabled={cur===SLIDES.length-1} label="Siguiente →"/>
+      </div>
+      <div style={{display:"flex",gap:6,marginTop:10,flexWrap:"wrap",justifyContent:"center"}}>
+        {SLIDES.map((_,i)=>(
+          <div key={i} onClick={()=>setCur(i)} style={{width:i===cur?22:8,height:8,borderRadius:4,background:i===cur?"#7c3aed":"#2a2a4a",cursor:"pointer",transition:"all .25s"}}/>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
